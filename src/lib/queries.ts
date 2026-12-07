@@ -73,7 +73,7 @@ export function fallbackPageContent(): PageContent {
     .filter((offer) => !offer.isFlagship)
     .map((offer, index) => ({ ...offer, id: index + 1, priceLabel: null, delayLabel: null, published: true }));
   const flagshipSource = seedOffers.find((offer) => offer.isFlagship);
-  if (!flagshipSource) throw new Error("Offre phare absente");
+  if (!flagshipSource) throw new Error("Flagship offer is missing");
   return {
     offers,
     flagship: { ...flagshipSource, id: 5, priceLabel: null, delayLabel: null, published: true },

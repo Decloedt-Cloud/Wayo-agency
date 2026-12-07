@@ -1,33 +1,10 @@
 import { HeroScene } from "@/components/client/HeroScene";
-import { LanguageSwitch } from "@/components/client/LanguageSwitch";
-import { ThemeToggle } from "@/components/client/ThemeToggle";
 import type { Ui } from "@/lib/copy";
-import type { Locale } from "@/lib/locale";
 import type { OfferRecord } from "@/lib/queries";
-import type { Theme } from "@/lib/theme";
 
-export function Hero({ offers, ui, locale, theme, pathname }: { offers: OfferRecord[]; ui: Ui; locale: Locale; theme: Theme; pathname: string }) {
+export function Hero({ offers, ui }: { offers: OfferRecord[]; ui: Ui }) {
   return (
     <section className="hero">
-      <header className="site-header">
-        <div className="wrap site-bar">
-          <a className="brand" href="#contenu">
-            <span className="serif">Wayo</span>
-            <span className="mono faint">Agency</span>
-          </a>
-          <nav className="nav mono" aria-label={ui.navLabel}>
-            <a className="link" href="#constat">{ui.nav.constat}</a>
-            <a className="link" href="#methode">{ui.nav.method}</a>
-            <a className="link" href="#offres">{ui.nav.offers}</a>
-            <a className="link" href="#faq">{ui.nav.faq}</a>
-          </nav>
-          <div className="site-tools">
-            <LanguageSwitch locale={locale} pathname={pathname} label={ui.langLabel} />
-            <ThemeToggle current={theme} light={ui.themeLight} dark={ui.themeDark} label={ui.themeLabel} />
-            <a className="btn" href="#contact">{ui.book}</a>
-          </div>
-        </div>
-      </header>
       <HeroScene labels={ui.canvas} />
       <div className="hero-veil" aria-hidden="true" />
       <div className="wrap hero-body">

@@ -14,7 +14,7 @@ export const offerSlugs = [
 
 export type OfferSlug = (typeof offerSlugs)[number];
 
-const messages = formErrors.fr;
+const messages = formErrors.en;
 
 export const leadSchema = z.object({
   name: z.string().trim().min(2, messages.name).max(120, messages.name),
@@ -52,7 +52,7 @@ function schemaFor(locale: Locale) {
 
 export function validateLead(
   input: unknown,
-  locale: Locale = "fr",
+  locale: Locale = "en",
 ): { ok: true; data: LeadInput } | { ok: false; errors: Record<string, string> } {
   const parsed = schemaFor(locale).safeParse(input);
   if (parsed.success) return { ok: true, data: parsed.data };

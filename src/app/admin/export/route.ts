@@ -9,7 +9,7 @@ function cell(value: string) {
 
 export async function GET() {
   const session = await requireAdmin();
-  if (!session) return new Response("Non autorisé", { status: 401 });
+  if (!session) return new Response("Unauthorized", { status: 401 });
   const rows = await getDb().select().from(leads).orderBy(desc(leads.createdAt));
   const lines = ["id,name,email,offer,stack,message,status,created_at"];
   for (const row of rows) {

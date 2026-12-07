@@ -6,11 +6,11 @@ import { offerSlugs } from "@/lib/validators";
 
 const pageSize = 25;
 const statuses = [
-  ["new", "Nouveau"],
-  ["contacted", "Contacté"],
-  ["qualified", "Qualifié"],
-  ["won", "Gagné"],
-  ["lost", "Perdu"],
+  ["new", "New"],
+  ["contacted", "Contacted"],
+  ["qualified", "Qualified"],
+  ["won", "Won"],
+  ["lost", "Lost"],
   ["spam", "Spam"],
 ] as const;
 
@@ -47,21 +47,21 @@ export default async function LeadsPage({
     <>
       <h1 className="serif" style={{ fontSize: 56, margin: 0 }}>Leads</h1>
       <form style={{ display: "flex", flexWrap: "wrap", gap: 12, margin: "24px 0" }}>
-        <select className="field" name="status" defaultValue={status} aria-label="Statut">
-          <option value="">Tous les statuts</option>
+        <select className="field" name="status" defaultValue={status} aria-label="Status">
+          <option value="">All statuses</option>
           {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
-        <select className="field" name="offer" defaultValue={offer ?? ""} aria-label="Offre">
-          <option value="">Toutes les offres</option>
+        <select className="field" name="offer" defaultValue={offer ?? ""} aria-label="Offer">
+          <option value="">All offers</option>
           {offerSlugs.map((slug) => <option key={slug} value={slug}>{slug}</option>)}
         </select>
         <input className="field" name="q" defaultValue={q} placeholder="Email" aria-label="Email" />
-        <button className="btn" type="submit">Filtrer</button>
+        <button className="btn" type="submit">Filter</button>
       </form>
       <table>
         <thead>
           <tr>
-            <th>Date</th><th>Nom</th><th>Email</th><th>Offre</th><th>Message</th><th>Statut</th>
+            <th>Date</th><th>Name</th><th>Email</th><th>Offer</th><th>Message</th><th>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -80,24 +80,24 @@ export default async function LeadsPage({
                 <form action={addLeadNote} style={{ marginTop: 8 }}>
                   <input type="hidden" name="id" value={row.id} />
                   <input className="field" name="body" aria-label="Note" />
-                  <button className="btn" type="submit">Noter</button>
+                  <button className="btn" type="submit">Add note</button>
                 </form>
               </td>
               <td>
                 <form action={updateLeadStatus}>
                   <input type="hidden" name="id" value={row.id} />
-                  <select className="field" name="status" defaultValue={row.status} aria-label="Changer le statut">
+                  <select className="field" name="status" defaultValue={row.status} aria-label="Change status">
                     {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
-                  <button className="btn" type="submit">Mettre à jour</button>
+                  <button className="btn" type="submit">Update</button>
                 </form>
                 <form action={deleteLead} style={{ marginTop: 8 }}>
                   <input type="hidden" name="id" value={row.id} />
                   <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <input type="checkbox" name="confirm" />
-                    Suppression définitive
+                    Delete permanently
                   </label>
-                  <button className="btn" type="submit">Supprimer</button>
+                  <button className="btn" type="submit">Delete</button>
                 </form>
               </td>
             </tr>
@@ -106,8 +106,8 @@ export default async function LeadsPage({
       </table>
       <p className="mono faint" style={{ marginTop: 16 }}>Page {page} / {pages}</p>
       <div style={{ display: "flex", gap: 16 }}>
-        {page > 1 ? <a className="link" href={`/admin?page=${page - 1}`}>Précédent</a> : null}
-        {page < pages ? <a className="link" href={`/admin?page=${page + 1}`}>Suivant</a> : null}
+        {page > 1 ? <a className="link" href={`/admin?page=${page - 1}`}>Previous</a> : null}
+        {page < pages ? <a className="link" href={`/admin?page=${page + 1}`}>Next</a> : null}
       </div>
     </>
   );

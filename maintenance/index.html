@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -111,19 +111,14 @@
       <span id="brand-name">Wayo Agency</span>
     </a>
     <div class="actions">
-      <button type="button" id="theme" aria-pressed="false">Clair</button>
-      <nav aria-label="Langue">
-        <button type="button" class="lang" data-lang="fr" aria-pressed="true">FR</button>
-        <button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" class="lang" data-lang="ar" aria-pressed="false">AR</button>
-      </nav>
+      <button type="button" id="theme" aria-pressed="false">Light</button>
     </div>
   </header>
   <main>
     <article>
       <h1 id="title">Maintenance</h1>
-      <p class="message" id="desc">Wayo Agency met le site à jour. Il revient dans quelques minutes.</p>
-      <p class="apology" id="apology">Merci de patienter.</p>
+      <p class="message" id="desc">Wayo Agency is updating the site. It will be back in a few minutes.</p>
+      <p class="apology" id="apology">Thank you for waiting.</p>
       <div class="track" aria-hidden="true"><span></span></div>
     </article>
   </main>
@@ -134,11 +129,6 @@
   <script>
     (function () {
       var year = new Date().getFullYear();
-      var T = {
-        fr: { title: "Maintenance", desc: "Wayo Agency met le site à jour. Il revient dans quelques minutes.", apology: "Merci de patienter.", theme: "Clair", themeOn: "Sombre", page: "Maintenance — Wayo Agency" },
-        en: { title: "Maintenance", desc: "Wayo Agency is updating the site. It will be back in a few minutes.", apology: "Thank you for waiting.", theme: "Light", themeOn: "Dark", page: "Maintenance — Wayo Agency" },
-        ar: { title: "صيانة", desc: "Wayo Agency تحدّث الموقع. سيعود خلال دقائق.", apology: "شكراً لصبركم.", theme: "فاتح", themeOn: "داكن", page: "صيانة — Wayo Agency" }
-      };
       function cookie(name) {
         var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
         return m ? decodeURIComponent(m[1]) : "";
@@ -146,48 +136,21 @@
       function writeCookie(name, value) {
         document.cookie = name + "=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax";
       }
-      function themeLabel(lang, light) {
-        var copy = T[lang] || T.fr;
-        return light ? copy.themeOn : copy.theme;
-      }
       function setTheme(value) {
         var light = value === "light";
         if (light) document.documentElement.setAttribute("data-theme", "light");
         else document.documentElement.removeAttribute("data-theme");
         writeCookie("theme", light ? "light" : "dark");
-        var lang = document.documentElement.lang || "fr";
         var button = document.getElementById("theme");
-        button.textContent = themeLabel(lang, light);
+        button.textContent = light ? "Dark" : "Light";
         button.setAttribute("aria-pressed", light ? "true" : "false");
       }
-      function setLang(lang) {
-        if (!T[lang]) lang = "fr";
-        var copy = T[lang];
-        var rtl = lang === "ar";
-        document.documentElement.lang = lang;
-        document.documentElement.dir = rtl ? "rtl" : "ltr";
-        document.getElementById("title").textContent = copy.title;
-        document.getElementById("desc").textContent = copy.desc;
-        document.getElementById("apology").textContent = copy.apology;
-        document.title = copy.page;
-        document.getElementById("copyright").textContent = "© " + year + " Wayo Agency";
-        var light = document.documentElement.getAttribute("data-theme") === "light";
-        document.getElementById("theme").textContent = themeLabel(lang, light);
-        document.querySelectorAll(".lang").forEach(function (button) {
-          var on = button.getAttribute("data-lang") === lang;
-          button.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        writeCookie("locale", lang);
-      }
-      var savedTheme = cookie("theme");
-      setTheme(savedTheme === "light" ? "light" : "dark");
-      var savedLang = cookie("locale");
-      setLang(savedLang === "en" || savedLang === "ar" ? savedLang : "fr");
+      document.documentElement.lang = "en";
+      document.title = "Maintenance — Wayo Agency";
+      document.getElementById("copyright").textContent = "© " + year + " Wayo Agency";
+      setTheme(cookie("theme") === "light" ? "light" : "dark");
       document.getElementById("theme").addEventListener("click", function () {
         setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
-      });
-      document.querySelectorAll(".lang").forEach(function (button) {
-        button.addEventListener("click", function () { setLang(button.getAttribute("data-lang")); });
       });
       function watch() {
         if (document.hidden) return;

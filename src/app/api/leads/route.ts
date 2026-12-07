@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   }
 
   const requestedLocale = body && typeof body === "object" && "locale" in body ? String((body as { locale?: string }).locale ?? "") : "";
-  const locale = isLocale(requestedLocale) ? requestedLocale : "fr";
+  const locale = isLocale(requestedLocale) ? requestedLocale : "en";
   const parsed = validateLead(body, locale);
   if (!parsed.ok) return NextResponse.json({ errors: parsed.errors }, { status: 400 });
   if (submittedTooFast(parsed.data.startedAt, Date.now())) {

@@ -27,8 +27,8 @@ test("le formulaire crée un lead", async ({ page }) => {
   await page.locator("#stack").fill("Next.js");
   await page.locator("#message").fill("Le déploiement échoue depuis la dernière génération.");
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Envoyer →" }).click();
-  await expect(page.getByText("Merci, on vous répond sous 48 h ouvrées.")).toBeVisible();
+  await page.getByRole("button", { name: "Send →" }).click();
+  await expect(page.getByText("Thank you. We will reply within 48 business hours.")).toBeVisible();
   const sql = postgres(process.env.DATABASE_URL ?? "", { max: 1, prepare: false });
   const rows = await sql`select id from leads where email = ${email}`;
   await sql.end();
@@ -63,7 +63,7 @@ test("le sixième envoi renvoie 429", async ({ request }) => {
 
 test("la FAQ se commande au clavier", async ({ page }) => {
   await page.goto("/#faq");
-  const first = page.getByRole("button", { name: "Dois-je réécrire mon application ?" });
+  const first = page.getByRole("button", { name: "Do I have to rewrite my application?" });
   await first.focus();
   await expect(first).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Enter");

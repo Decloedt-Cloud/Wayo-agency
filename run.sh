@@ -2,7 +2,7 @@
 # Déploiement Wayo Agency (./run.sh), sur le modèle de Wayo-ads/run.sh.
 # - Branche : master
 # - PM2 : wayoagency sur 127.0.0.1:3010 (le port 3000 reste à Wayo Ads)
-# - Maintenance : /var/www/wayoagency-maintenance.flag
+# - Maintenance : /var/www/wayoagency-maintenance.flag, lu par Nginx
 #   Nginx doit contenir deploy/nginx-maintenance.snippet dans le server du site Agency.
 
 set -e
@@ -82,12 +82,12 @@ echo "Migrations..."
 npx tsx scripts/migrate.ts
 npx tsx scripts/seed.ts
 
+pm2 delete wayoagency-proxy 2>/dev/null || true
 pm2 delete "$APP_NAME" 2>/dev/null || true
 echo "Démarrage PM2 : $APP_NAME"
-pm2 start ecosystem.config.cjs --only wayoagency-proxy || pm2 restart wayoagency-proxy
 pm2 start ecosystem.config.cjs --only "$APP_NAME"
 pm2 save
-pm2 status wayoagency-proxy "$APP_NAME"
+pm2 status "$APP_NAME"
 
 release_maintenance
 echo "Déploiement terminé."

@@ -14,8 +14,7 @@ import { ToolRail } from "@/components/client/ToolRail";
 import { RevealOnView } from "@/components/client/RevealOnView";
 import { ScrollVars } from "@/components/client/ScrollVars";
 import { getUi, localizeContent } from "@/lib/copy";
-import { getLocale, getPathname } from "@/lib/get-locale";
-import { getTheme } from "@/lib/get-theme";
+import { getLocale } from "@/lib/get-locale";
 import { loadContent } from "@/lib/load-content";
 import { homeJsonLd, jsonLd } from "@/lib/seo";
 
@@ -23,8 +22,6 @@ export const revalidate = 0;
 
 export default async function HomePage() {
   const locale = await getLocale();
-  const pathname = await getPathname();
-  const theme = (await getTheme()) ?? "dark";
   const ui = getUi(locale);
   const content = localizeContent(await loadContent(), locale);
   const structuredData = homeJsonLd(locale, content);
@@ -33,7 +30,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       <main id="contenu">
-        <Hero offers={content.offers} ui={ui} locale={locale} theme={theme} pathname={pathname} />
+        <Hero offers={content.offers} ui={ui} />
         <ToolRail labels={ui.rail} />
         <Statement text={ui.statement} kicker={ui.statementKicker} emphasis={ui.statementEmphasis} />
         <AuditReport rows={content.auditRows} ui={ui} />

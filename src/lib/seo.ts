@@ -11,15 +11,6 @@ export const sameAs = [
 ];
 
 const keywords: Record<Locale, string[]> = {
-  fr: [
-    "audit de code généré par IA",
-    "réparation d'application vibe coding",
-    "mise en production application IA",
-    "vibe coding",
-    "audit code Lovable",
-    "audit code Cursor",
-    "dette technique code IA",
-  ],
   en: [
     "vibe code audit",
     "vibe coding rescue",
@@ -29,32 +20,12 @@ const keywords: Record<Locale, string[]> = {
     "secure Lovable app",
     "technical debt AI code",
   ],
-  ar: [
-    "تدقيق كود الذكاء الاصطناعي",
-    "vibe coding",
-    "إصلاح تطبيق Cursor",
-    "Lovable",
-    "Bolt",
-    "Claude Code",
-    "تطبيق جاهز للإنتاج",
-    "أمان الكود المولَّد",
-    "دين تقني",
-    "Wayo Agency",
-  ],
 };
 
 const legalDescription: Record<Locale, { mentions: string; privacy: string }> = {
-  fr: {
-    mentions: "Éditeur, contact, propriété intellectuelle et responsabilité du site Wayo Agency.",
-    privacy: "Données du formulaire, empreinte d'adresse IP, cookies de langue et de thème, et vos droits.",
-  },
   en: {
     mentions: "Publisher, contact, intellectual property, and liability for the Wayo Agency site.",
-    privacy: "Form data, IP fingerprint, language and theme cookies, and your rights.",
-  },
-  ar: {
-    mentions: "الناشر والاتصال والملكية الفكرية ومسؤولية موقع Wayo Agency.",
-    privacy: "بيانات النموذج وبصمة العنوان وملفات اللغة والمظهر وحقوقكم.",
+    privacy: "Form data, IP fingerprint, the theme cookie, and your rights.",
   },
 };
 
@@ -76,13 +47,6 @@ export function jsonLd(data: unknown): string {
 export function buildMetadata(locale: Locale, path: string, override?: { title: string; description: string }): Metadata {
   const { title, description } = override ?? pageCopy(locale, path);
   const canonical = `${siteOrigin()}${localePath(locale, path)}`;
-    const languages = {
-    fr: `${siteOrigin()}${localePath("fr", path)}`,
-    en: `${siteOrigin()}${localePath("en", path)}`,
-    ar: `${siteOrigin()}${localePath("ar", path)}`,
-    "x-default": `${siteOrigin()}${localePath("fr", path)}`,
-  } as const;
-  const ogLocale = locale === "ar" ? "ar_AR" : locale === "en" ? "en_US" : "fr_FR";
   return {
     metadataBase: new URL(siteOrigin()),
     applicationName: "Wayo Agency",
@@ -93,15 +57,14 @@ export function buildMetadata(locale: Locale, path: string, override?: { title: 
       apple: [{ url: "/logos/wayo.avif", sizes: "552x552" }],
     },
     keywords: path === "/" ? keywords[locale] : undefined,
-    alternates: { canonical, languages: { ...languages } },
+    alternates: { canonical },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: {
       title,
       description,
       url: canonical,
       siteName: "Wayo Agency",
-      locale: ogLocale,
-      alternateLocale: ["fr_FR", "en_US", "ar_AR"].filter((code) => code !== ogLocale),
+      locale: "en_US",
       type: "website",
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Wayo Agency" }],
     },
@@ -140,7 +103,7 @@ export function homeJsonLd(locale: Locale, content: PageContent) {
         "@type": "WebSite",
         name: "Wayo Agency",
         url: origin,
-        inLanguage: ["fr", "en", "ar"],
+        inLanguage: "en",
         publisher: { "@type": "Organization", name: "Wayo Agency" },
       },
       {

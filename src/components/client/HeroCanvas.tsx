@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { anomalyIndexes, createField, structureProgress, type FieldPoint } from "@/lib/hero-motion";
 
-const LABELS = ["clé API exposée", "route admin ouverte", "webhook non vérifié"] as const;
+const LABELS = ["exposed API key", "open admin route", "unverified webhook"] as const;
 
 export function HeroCanvas({ labels = LABELS }: { labels?: readonly [string, string, string] }) {
   const ref = useRef<HTMLCanvasElement>(null);

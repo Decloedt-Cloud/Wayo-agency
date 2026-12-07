@@ -1,5 +1,5 @@
 export const statementText =
-  "Le vibe coding permet de lancer un produit en quelques jours. Mais quand les bugs arrivent, que la sécurité inquiète et que personne ne comprend plus le code, il faut quelqu'un qui reprenne la main. C'est exactement notre travail.";
+  "Vibe coding can launch a product in a few days. But when the bugs arrive, security becomes a worry, and nobody understands the code anymore, someone has to take back control. That is exactly our work.";
 
 export type SeedOffer = {
   slug: "audit" | "rescue" | "hardening" | "maintenance" | "production-ready";
@@ -18,13 +18,13 @@ export const seedOffers: SeedOffer[] = [
     position: 1,
     name: "Vibe Code Audit",
     shortLabel: "Audit",
-    shortDescription: "Code, sécurité, architecture, performance.",
+    shortDescription: "Code, security, architecture, performance.",
     description:
-      "Audit de code et de sécurité d'une application générée par IA : architecture, performance et dette technique, avec un rapport priorisé.",
+      "Vibe code audit of an AI-generated application: security, architecture, performance, and technical debt, with a prioritized report.",
     includes: [
-      "doublons et dépendances inutiles",
+      "duplicates and unused dependencies",
       "secrets, auth, permissions",
-      "rapport priorisé et roadmap",
+      "prioritized report and roadmap",
     ],
     isFlagship: false,
   },
@@ -33,12 +33,12 @@ export const seedOffers: SeedOffer[] = [
     position: 2,
     name: "Vibe Code Rescue",
     shortLabel: "Rescue",
-    shortDescription: "Réparer ce qui bug ou ne se déploie plus.",
-    description: "Réparer une application qui bug : correction des erreurs 500, des formulaires cassés et d'un déploiement qui ne part plus.",
+    shortDescription: "Repair what is broken or can no longer be deployed.",
+    description: "Fix a buggy AI-generated application: 500 errors, broken forms, and a deploy that no longer starts.",
     includes: [
-      "bugs, erreurs 500, formulaires cassés",
-      "problèmes après mise à jour",
-      "retour à un état stable",
+      "bugs, 500 errors, broken forms",
+      "problems after an update",
+      "return to a stable state",
     ],
     isFlagship: false,
   },
@@ -48,10 +48,10 @@ export const seedOffers: SeedOffer[] = [
     name: "Vibe Code Hardening",
     shortLabel: "Hardening",
     shortDescription: "Tests, monitoring, CI/CD, production.",
-    description: "Mise en production d'une application IA : tests automatisés, CI/CD, monitoring Sentry et passage en production.",
+    description: "Production readiness review: automated tests, CI/CD, Sentry monitoring, and the move to production.",
     includes: [
-      "tests unitaires, intégration, E2E",
-      "Sentry, logs, alertes",
+      "unit, integration, and E2E tests",
+      "Sentry, logs, alerts",
       "CI/CD, staging, rollback",
     ],
     isFlagship: false,
@@ -61,9 +61,9 @@ export const seedOffers: SeedOffer[] = [
     position: 4,
     name: "Vibe Code Maintenance",
     shortLabel: "Maintenance",
-    shortDescription: "Bugs, mises à jour, petites évolutions.",
-    description: "Maintenance applicative mensuelle : correction de bugs, mise à jour des dépendances et petites évolutions.",
-    includes: ["corrections", "mises à jour des dépendances", "petites évolutions"],
+    shortDescription: "Bugs, updates, small changes.",
+    description: "Monthly maintenance for an AI-built SaaS: bug fixes, dependency updates, and small changes.",
+    includes: ["fixes", "dependency updates", "small changes"],
     isFlagship: false,
   },
   {
@@ -71,9 +71,9 @@ export const seedOffers: SeedOffer[] = [
     position: 5,
     name: "Vibe Code",
     shortLabel: "Production Ready",
-    shortDescription: "Du prototype généré par IA à la production.",
+    shortDescription: "From an AI-generated prototype to production.",
     description:
-      "Parcours pour rendre une application prête pour la production : audit, tests, CI/CD, monitoring et plan de maintenance, sans la réécrire.",
+      "From a Lovable prototype to production: audit, tests, CI/CD, monitoring, and a maintenance plan, without a rewrite.",
     includes: [],
     isFlagship: true,
   },
@@ -82,51 +82,51 @@ export const seedOffers: SeedOffer[] = [
 export const seedFaq = [
   {
     position: 1,
-    question: "Dois-je réécrire mon application ?",
+    question: "Do I have to rewrite my application?",
     answer:
-      "Non. L'objectif est de conserver l'existant : on réorganise progressivement l'architecture et on ajoute des tests avant de modifier les parties critiques.",
+      "No. The goal is to keep what exists: we reorganize the architecture gradually and add tests before changing the critical parts.",
   },
   {
     position: 2,
-    question: "Quels outils et stacks prenez-vous en charge ?",
+    question: "Which tools and stacks do you take on?",
     answer:
-      "Les projets créés avec Cursor, Lovable, Bolt ou Claude Code, avec Supabase, Firebase, Stripe, Next.js, Java, Spring Boot, Flutter, React Native et les hébergements Hostinger, Netlify, AWS ou VPS.",
+      "Projects built with Cursor, Lovable, Bolt, or Claude Code, with Supabase, Firebase, Stripe, Next.js, Java, Spring Boot, Flutter, React Native, and hosting on Hostinger, Netlify, AWS, or a VPS.",
   },
   {
     position: 3,
-    question: "Que contient l'audit ?",
+    question: "What does the audit include?",
     answer:
-      "Une analyse du code, de la sécurité, de l'architecture, de la performance et de la dette technique, avec un rapport priorisé et un plan d'action.",
+      "An analysis of the code, security, architecture, performance, and technical debt, with a prioritized report and an action plan.",
   },
   {
     position: 4,
-    question: "Et après la mise en production ?",
+    question: "And after production?",
     answer:
-      "Avec Vibe Code Maintenance : corrections de bugs, mises à jour des dépendances et petites évolutions, chaque mois.",
+      "With Vibe Code Maintenance: bug fixes, dependency updates, and small changes, every month.",
   },
   {
     position: 5,
-    question: "Une application Lovable est-elle sécurisée ?",
+    question: "Is a Lovable application secure?",
     answer:
-      "Pas par défaut. Une application Lovable peut exposer une clé API, laisser une route ouverte ou élargir trop les accès aux données. L'audit lit votre code et classe ces risques.",
+      "Not by default. A Lovable app can expose an API key, leave a route open, or widen data access. The audit reads your code and ranks those risks.",
   },
   {
     position: 6,
-    question: "Combien coûte un audit de code ?",
+    question: "How much does a code audit cost?",
     answer:
-      "Sur devis. Le montant dépend de la taille du code et des risques trouvés. Aucun prix n'est affiché avant d'avoir vu le projet.",
+      "On request. The amount depends on the size of the code and the risks found. No price is shown before we have seen the project.",
   },
   {
     position: 7,
-    question: "Quelle est la différence entre un audit et une maintenance ?",
+    question: "What is the difference between an audit and maintenance?",
     answer:
-      "L'audit est un passage : lire le code, classer les risques, proposer un plan. La maintenance est le suivi mensuel : bugs, dépendances et petites évolutions.",
+      "An audit is one pass: read the code, rank the risks, propose a plan. Maintenance is the monthly follow-up: bugs, dependencies, and small changes.",
   },
   {
     position: 8,
-    question: "Comment savoir si mon code généré par IA est dangereux ?",
+    question: "How can I tell if my AI-generated code is dangerous?",
     answer:
-      "Les signes fréquents sont une clé API dans le frontend, une route d'administration ouverte, un webhook Stripe non vérifié, ou des accès base trop larges. L'audit le vérifie sur votre code.",
+      "Frequent signs are an API key in the frontend, an open admin route, an unverified Stripe webhook, or database access that is too broad. The audit checks this on your code.",
   },
 ];
 
@@ -134,80 +134,79 @@ export const seedSteps = [
   {
     position: 1,
     label: "Audit",
-    body: "Lecture du code, de l'architecture et des dépendances. Repérage de la dette technique et de ce qui fonctionne déjà.",
+    body: "Reading the code, the architecture, and the dependencies. Finding the technical debt and what already works.",
   },
   {
     position: 2,
-    label: "Sécurisation",
-    body: "Secrets, authentification, permissions, endpoints publics, validation des entrées et limitation de débit.",
+    label: "Security",
+    body: "Secrets, authentication, permissions, public endpoints, input validation, and rate limiting.",
   },
   {
     position: 3,
     label: "Tests",
-    body: "Tests unitaires, d'intégration et E2E sur le parcours inscription → paiement → dashboard.",
+    body: "Unit, integration, and E2E tests on the signup → payment → dashboard path.",
   },
   {
     position: 4,
-    label: "Optimisation",
-    body: "Bundle, requêtes répétées, images, cache, base de données et Core Web Vitals.",
+    label: "Optimization",
+    body: "Bundle, repeated queries, images, cache, database, and Core Web Vitals.",
   },
   {
     position: 5,
     label: "CI/CD",
-    body: "Déploiement automatisé, environnements staging et production, variables d'environnement, rollback.",
+    body: "Automated deployment, staging and production environments, environment variables, rollback.",
   },
   {
     position: 6,
     label: "Monitoring",
-    body: "Sentry, logs serveur, alertes et suivi des erreurs frontend et backend.",
+    body: "Sentry, server logs, alerts, and tracking of frontend and backend errors.",
   },
   {
     position: 7,
     label: "Documentation",
-    body: "README propre, architecture, procédure de déploiement, sauvegarde et récupération.",
+    body: "A clean README, architecture, deployment procedure, backup, and recovery.",
   },
   {
     position: 8,
-    label: "Plan de maintenance",
-    body: "Corrections, mises à jour des dépendances et petites évolutions dans la durée.",
+    label: "Maintenance plan",
+    body: "Fixes, dependency updates, and small changes over time.",
   },
 ];
 
 export const seedDomains = [
-  { position: 1, name: "Bugs & maintenance", detail: "erreurs 500, écrans cassés, formulaires, crashs mobile" },
-  { position: 2, name: "Code généré par IA", detail: "doublons, fichiers énormes, logique incohérente, dépendances inutiles" },
-  { position: 3, name: "Sécurité", detail: "clés API, auth, permissions, endpoints publics, validation, rate limiting" },
-  { position: 4, name: "Performance", detail: "bundle, requêtes répétées, images, cache, Core Web Vitals" },
-  { position: 5, name: "Refactoring", detail: "réorganiser sans casser l'existant, tests avant les parties critiques" },
-  { position: 6, name: "Base de données", detail: "migrations, relations, index, requêtes lentes, sauvegardes" },
-  { position: 7, name: "Authentification", detail: "Google, Apple, email, reset password, sessions, rôles, tokens" },
-  { position: 8, name: "Paiement", detail: "Stripe, abonnements, webhooks, factures, synchronisation" },
-  { position: 9, name: "Déploiement", detail: "Hostinger, Netlify, AWS, VPS, Docker, staging, rollback" },
-  { position: 10, name: "Tests", detail: "unitaires, intégration, E2E" },
-  { position: 11, name: "Monitoring", detail: "Sentry, logs, alertes" },
-  { position: 12, name: "SEO", detail: "metadata, sitemap, canonical, SSR, pages non indexables" },
+  { position: 1, name: "Bugs & maintenance", detail: "500 errors, broken screens, forms, mobile crashes" },
+  { position: 2, name: "AI-generated code", detail: "duplicates, huge files, inconsistent logic, unused dependencies" },
+  { position: 3, name: "Security", detail: "API keys, auth, permissions, public endpoints, validation, rate limiting" },
+  { position: 4, name: "Performance", detail: "bundle, repeated queries, images, cache, Core Web Vitals" },
+  { position: 5, name: "Refactoring", detail: "reorganize without breaking what exists, tests before critical parts" },
+  { position: 6, name: "Database", detail: "migrations, relations, indexes, slow queries, backups" },
+  { position: 7, name: "Authentication", detail: "Google, Apple, email, password reset, sessions, roles, tokens" },
+  { position: 8, name: "Payments", detail: "Stripe, subscriptions, webhooks, invoices, synchronization" },
+  { position: 9, name: "Deployment", detail: "Hostinger, Netlify, AWS, VPS, Docker, staging, rollback" },
+  { position: 10, name: "Tests", detail: "unit, integration, E2E" },
+  { position: 11, name: "Monitoring", detail: "Sentry, logs, alerts" },
+  { position: 12, name: "SEO", detail: "metadata, sitemap, canonical, SSR, non-indexable pages" },
   { position: 13, name: "Mobile", detail: "Flutter, React Native, Expo, stores" },
-  { position: 14, name: "Migration", detail: "de Lovable ou Bolt vers un dépôt maintenable" },
-  { position: 15, name: "Dépendances", detail: "React, Next.js, Flutter, Node, paquets vulnérables" },
-  { position: 16, name: "Fonctionnalités", detail: "admin, notifications, export PDF/CSV, emails, analytics, i18n" },
-  { position: 17, name: "Documentation", detail: "README, architecture, variables d'environnement, déploiement" },
-  { position: 18, name: "Reprise de projet", detail: "comprendre un code abandonné, établir une roadmap" },
+  { position: 14, name: "Migration", detail: "from Lovable or Bolt to a maintainable repository" },
+  { position: 15, name: "Dependencies", detail: "React, Next.js, Flutter, Node, vulnerable packages" },
+  { position: 16, name: "Features", detail: "admin, notifications, PDF/CSV export, emails, analytics, i18n" },
+  { position: 17, name: "Documentation", detail: "README, architecture, environment variables, deployment" },
+  { position: 18, name: "Project takeover", detail: "understand abandoned code, set a roadmap" },
 ];
 
 export const seedAuditRows = [
-  { position: 1, severity: "critique", text: "Clé API présente dans le code envoyé au navigateur" },
-  { position: 2, severity: "critique", text: "Route d'administration accessible sans authentification" },
-  { position: 3, severity: "eleve", text: "Webhook Stripe non vérifié : abonnements désynchronisés" },
-  { position: 4, severity: "eleve", text: "Aucune limite de requêtes sur la connexion" },
-  { position: 5, severity: "moyen", text: "Code non découpé, images non optimisées, requêtes répétées" },
-  { position: 6, severity: "moyen", text: "Aucun test sur le parcours inscription → paiement → dashboard" },
+  { position: 1, severity: "critique", text: "API key present in the code sent to the browser" },
+  { position: 2, severity: "critique", text: "Administration route reachable without authentication" },
+  { position: 3, severity: "eleve", text: "Stripe webhook not verified: subscriptions out of sync" },
+  { position: 4, severity: "eleve", text: "No request limit on sign-in" },
+  { position: 5, severity: "moyen", text: "Code not split up, images not optimized, repeated queries" },
+  { position: 6, severity: "moyen", text: "No tests on the signup → payment → dashboard path" },
 ] as const;
 
 export const heroIntro =
-  "Cursor, Lovable, Bolt, Claude Code : l'IA vous a donné un produit. Wayo Agency vérifie le code, corrige les risques critiques et prépare votre application pour la production, sans tout réécrire.";
+  "Cursor, Lovable, or Bolt handed you an application. Wayo Agency runs a vibe code audit, fixes the critical risks, and prepares the production launch, without rewriting it.";
 
-export const siteTitle =
-  "Wayo Agency | Audit, réparation et mise en production de code généré par IA";
+export const siteTitle = "Vibe code audit and AI-generated app repair | Wayo";
 
 export const siteDescription =
-  "Wayo Agency audite, répare et prépare pour la production les applications générées par Cursor, Lovable, Bolt ou Claude Code, sans les réécrire.";
+  "Cursor, Lovable or Bolt app buggy or worrying? Wayo Agency runs a vibe code audit, secures it, and takes it to production without a rewrite.";

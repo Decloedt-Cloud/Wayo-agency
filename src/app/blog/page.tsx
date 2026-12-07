@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const articles = posts();
   const metadata = buildMetadata(await getLocale(), "/blog", {
     title: "Journal | Wayo Agency",
-    description: "Notes de Wayo Agency sur la sécurisation et la mise en production du code généré par IA.",
+    description: "Notes from Wayo Agency on securing AI-generated code and taking it to production.",
   });
   if (articles.length === 0) {
     return { ...metadata, robots: { index: false, follow: true } };
@@ -42,7 +42,7 @@ export default async function BlogPage() {
       <div className="wrap legal">
         <h1 className="serif display">Journal</h1>
         {articles.length === 0 ? (
-          <p>Les articles seront publiés par l’équipe. Aucun texte n’est inventé ici.</p>
+          <p>Articles will be published by the team. Nothing on this page is made up.</p>
         ) : (
           articles.map((article) => (
             <article key={article.slug}>

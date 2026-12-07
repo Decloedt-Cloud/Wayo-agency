@@ -17,13 +17,11 @@ const offers: Record<string, string> = {
   hardening: "Hardening",
   maintenance: "Maintenance",
   "production-ready": "Production Ready",
-  unknown: "Je ne sais pas",
+  unknown: "I don't know",
 };
 
 const languages: Record<string, string> = {
-  fr: "Français",
   en: "English",
-  ar: "العربية",
 };
 
 function smtpSettings() {
@@ -55,29 +53,29 @@ export function renderLeadNotice(lead: LeadMail, locale: Locale) {
   const offer = offers[lead.offer] ?? lead.offer;
   const stack = lead.stack?.trim() || "—";
   const language = languages[locale] ?? locale;
-  const sent = new Intl.DateTimeFormat("fr-FR", {
+  const sent = new Intl.DateTimeFormat("en-GB", {
     dateStyle: "full",
     timeStyle: "short",
     timeZone: "Europe/Paris",
   }).format(new Date());
   const subject = `${plain(name)} — ${plain(email)}`;
   const text = [
-    `De : ${name}`,
-    `Email : ${email}`,
-    `Offre : ${offer}`,
-    `Stack : ${stack}`,
-    `Langue : ${language}`,
-    `Reçu : ${sent}`,
+    `From: ${name}`,
+    `Email: ${email}`,
+    `Offer: ${offer}`,
+    `Stack: ${stack}`,
+    `Language: ${language}`,
+    `Received: ${sent}`,
     "",
-    "Problème",
+    "Problem",
     lead.message.trim(),
   ].join("\n");
 
   const rows = [
-    ["Offre", offer],
+    ["Offer", offer],
     ["Stack", stack],
-    ["Langue", language],
-    ["Reçu", sent],
+    ["Language", language],
+    ["Received", sent],
   ] as const;
   const facts = rows
     .map(
@@ -87,9 +85,8 @@ export function renderLeadNotice(lead: LeadMail, locale: Locale) {
       </tr>`,
     )
     .join("");
-  const direction = locale === "ar" ? "rtl" : "ltr";
   const html = `<!doctype html>
-<html lang="fr">
+<html lang="en">
 <body style="margin:0;padding:0;background:#0a0908;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0908;">
     <tr>
@@ -115,18 +112,18 @@ export function renderLeadNotice(lead: LeadMail, locale: Locale) {
             </td>
           </tr>
           <tr>
-            <td style="padding:28px 32px 0;font-family:Consolas,'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a39d92;">Problème</td>
+            <td style="padding:28px 32px 0;font-family:Consolas,'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a39d92;">Problem</td>
           </tr>
           <tr>
-            <td dir="${direction}" style="padding:12px 32px 0;font-family:Georgia,'Palatino Linotype',serif;font-size:18px;line-height:1.55;color:#f2efe9;white-space:pre-wrap;">${escapeHtml(lead.message.trim())}</td>
+            <td dir="ltr" style="padding:12px 32px 0;font-family:Georgia,'Palatino Linotype',serif;font-size:18px;line-height:1.55;color:#f2efe9;white-space:pre-wrap;">${escapeHtml(lead.message.trim())}</td>
           </tr>
           <tr>
             <td style="padding:28px 32px 32px;">
-              <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Wayo Agency — votre message")}" style="display:inline-block;background:#ff5a1f;color:#0a0908;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1;text-decoration:none;padding:14px 18px;">Répondre à ${escapeHtml(email)}</a>
+              <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Wayo Agency — your message")}" style="display:inline-block;background:#ff5a1f;color:#0a0908;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1;text-decoration:none;padding:14px 18px;">Reply to ${escapeHtml(email)}</a>
             </td>
           </tr>
         </table>
-        <p style="margin:14px 0 0;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;color:#8f897e;">Message reçu sur wayo.agency</p>
+        <p style="margin:14px 0 0;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;color:#8f897e;">Message received on wayo.agency</p>
       </td>
     </tr>
   </table>
@@ -135,7 +132,7 @@ export function renderLeadNotice(lead: LeadMail, locale: Locale) {
   return { subject, text, html, email };
 }
 
-export async function sendLeadEmails(lead: LeadMail, settings: SettingsRecord, locale: Locale = "fr"): Promise<void> {
+export async function sendLeadEmails(lead: LeadMail, settings: SettingsRecord, locale: Locale = "en"): Promise<void> {
   const smtp = smtpSettings();
   if (!smtp) {
     console.error("email_skipped");

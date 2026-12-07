@@ -15,10 +15,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
     <div className="admin wrap">
       <nav style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", marginBottom: 28 }}>
         <a className="link" href="/admin">Leads</a>
-        <a className="link" href="/admin/content">Contenu</a>
+        <a className="link" href="/admin/content">Content</a>
         <a className="link" href="/admin/export">Export CSV</a>
         <form action={logout}>
-          <button className="btn" type="submit">Sortir</button>
+          <button className="btn" type="submit">Sign out</button>
         </form>
       </nav>
       {children}

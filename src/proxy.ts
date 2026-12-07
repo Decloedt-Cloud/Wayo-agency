@@ -2,23 +2,16 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import NextAuth from "next-auth";
 import { authConfig } from "@/lib/auth.config";
 import { contentSecurityPolicy } from "@/lib/csp";
-import { isLocale, localePath, LOCALE_COOKIE, splitLocalePrefix } from "@/lib/locale";
+import { splitLocalePrefix } from "@/lib/locale";
 
 const handleAuth = NextAuth(authConfig).auth as unknown as (
   request: NextRequest,
   event: NextFetchEvent,
 ) => Promise<Response> | Response;
 
-const cookie = {
-  path: "/",
-  maxAge: 60 * 60 * 24 * 365,
-  sameSite: "lax" as const,
-};
-
-function withPath(request: NextRequest, pathname: string, locale?: string) {
+function withPath(request: NextRequest, pathname: string) {
   const headers = new Headers(request.headers);
   headers.set("x-pathname", pathname);
-  if (locale) headers.set("x-locale", locale);
   return headers;
 }
 
@@ -81,12 +74,6 @@ function rewriteTarget(request: NextRequest, pathname: string) {
   return url;
 }
 
-function isPrefetch(request: NextRequest) {
-  return request.headers.get("next-router-prefetch") === "1" || request.headers.get("purpose") === "prefetch";
-}
-
-const crawler = /googlebot|bingbot|duckduckbot|applebot|slurp|yandex|baiduspider|facebookexternalhit|twitterbot|linkedinbot/i;
-
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const development = process.env.NODE_ENV !== "production";
   const redirect = canonicalRedirect(request);
@@ -109,31 +96,10 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   }
 
   const { locale: prefix, path } = splitLocalePrefix(request.nextUrl.pathname);
-  const requested = request.nextUrl.searchParams.get("lang");
-
-  if (isLocale(requested)) {
-    const url = redirectTarget(request, localePath(requested, path));
-    url.searchParams.delete("lang");
-    const redirect = NextResponse.redirect(url);
-    if (!isPrefetch(request)) redirect.cookies.set(LOCALE_COOKIE, requested, cookie);
-    return redirect;
-  }
-
-  if (prefix === "fr") {
+  if (prefix || request.nextUrl.searchParams.has("lang")) {
     const url = redirectTarget(request, path);
-    const redirect = NextResponse.redirect(url);
-    if (!isPrefetch(request)) redirect.cookies.set(LOCALE_COOKIE, "fr", cookie);
-    return redirect;
-  }
-
-  if (prefix === "en" || prefix === "ar") {
-    const url = rewriteTarget(request, path);
-    const headers = withPath(request, path, prefix);
-    const policy = policyFor(headers, development);
-    const response = NextResponse.rewrite(url, { request: { headers } });
-    response.headers.set("Content-Security-Policy", policy);
-    if (!isPrefetch(request)) response.cookies.set(LOCALE_COOKIE, prefix, cookie);
-    return response;
+    url.searchParams.delete("lang");
+    return NextResponse.redirect(url, 301);
   }
 
   if (request.nextUrl.pathname.startsWith("/api/") || /\.[a-z0-9]+$/i.test(request.nextUrl.pathname)) {
@@ -142,25 +108,6 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     const response = NextResponse.next({ request: { headers } });
     response.headers.set("Content-Security-Policy", policy);
     return response;
-  }
-
-  const hinted = request.headers.get("x-locale");
-  if (isLocale(hinted)) {
-    const headers = withPath(request, path, hinted);
-    const policy = policyFor(headers, development);
-    const response = NextResponse.next({ request: { headers } });
-    response.headers.set("Content-Security-Policy", policy);
-    return response;
-  }
-
-  const saved = request.cookies.get(LOCALE_COOKIE)?.value;
-  const bot = crawler.test(request.headers.get("user-agent") ?? "");
-  if (!bot && saved !== "fr") {
-    const locale = saved === "ar" ? "ar" : "en";
-    const url = redirectTarget(request, localePath(locale, path));
-    const redirect = NextResponse.redirect(url);
-    if (!isPrefetch(request) && !isLocale(saved)) redirect.cookies.set(LOCALE_COOKIE, "en", cookie);
-    return redirect;
   }
 
   const headers = withPath(request, path);

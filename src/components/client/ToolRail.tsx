@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { wrapRail } from "@/lib/rail";
 
 const tools = [
-  { name: "Cursor", kind: "Éditeur", logo: "/logos/cursor.avif", ink: true },
-  { name: "Lovable", kind: "Éditeur", logo: "/logos/lovable.avif" },
-  { name: "Bolt", kind: "Éditeur", logo: "/logos/bolt.avif" },
-  { name: "Claude Code", kind: "Éditeur", logo: "/logos/claude.avif" },
+  { name: "Cursor", kind: "Editor", logo: "/logos/cursor.avif", ink: true },
+  { name: "Lovable", kind: "Editor", logo: "/logos/lovable.avif" },
+  { name: "Bolt", kind: "Editor", logo: "/logos/bolt.avif" },
+  { name: "Claude Code", kind: "Editor", logo: "/logos/claude.avif" },
   { name: "Next.js", kind: "Techno", logo: "/logos/nextdotjs.avif", ink: true },
   { name: "Java", kind: "Techno", logo: "/logos/openjdk.avif", ink: true },
   { name: "Spring Boot", kind: "Techno", logo: "/logos/springboot.avif" },
@@ -84,7 +84,7 @@ export function ToolRail({ labels }: { labels: { stacks: string; pause: string; 
   return (
     <section
       className="tool-rail"
-      aria-label="Technologies et éditeurs"
+      aria-label="Technologies and editors"
       onPointerEnter={() => {
         over.current = true;
       }}
@@ -133,7 +133,7 @@ export function ToolRail({ labels }: { labels: { stacks: string; pause: string; 
                 <img className={"ink" in item && item.ink ? "tool-logo logo-ink" : "tool-logo"} src={item.logo} alt="" width={28} height={28} draggable={false} decoding="async" loading="lazy" />
                 <span>
                   <span className="tool-name">{item.name}</span>
-                  <span className="mono tool-kind">{item.kind === "Éditeur" ? labels.editor : item.kind === "VPS" ? labels.vps : labels.tech}</span>
+                  <span className="mono tool-kind">{item.kind === "Editor" ? labels.editor : item.kind === "VPS" ? labels.vps : labels.tech}</span>
                 </span>
               </span>
             ))}

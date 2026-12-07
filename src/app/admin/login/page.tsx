@@ -8,10 +8,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <form action={loginAction} style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 36 }}>
         <label className="mono faint" htmlFor="email">Email</label>
         <input className="field" id="email" name="email" type="email" autoComplete="username" required />
-        <label className="mono faint" htmlFor="password">Mot de passe</label>
+        <label className="mono faint" htmlFor="password">Password</label>
         <input className="field" id="password" name="password" type="password" autoComplete="current-password" required />
-        {params.erreur ? <p className="alert" role="alert">Identifiants refusés.</p> : null}
-        <button className="btn" type="submit">Entrer</button>
+        {params.erreur ? <p className="alert" role="alert">Sign-in refused.</p> : null}
+        <button className="btn" type="submit">Enter</button>
       </form>
     </main>
   );
